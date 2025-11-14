@@ -1,0 +1,5 @@
+# Holdenator
+---
+In this repo is the code that is used to learn a model that talks like Holden Caulfield, the main character of the book *The Catcher in the Rye* by J.D. Salinger. For this, I started from the pretrained (medium version of) [GPT-2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) model, which I then fine-tuned using [LoRA](https://ieeexplore.ieee.org/document/10389632), specifically the LoRA method as implemented in the [Hugging Face PEFT library](https://huggingface.co/docs/peft/package_reference/lora). As you can see in the file 'holden_15515354.out', the perplexity on the test set significantly dropped in the early epochs indicating that training is succesful.
+
+The repo also contains the file `app.py`, which was used to turn this fine-tuned model into an API. This API is now deployed on Google Cloud Run so that it can be accessed directly from my [website](https://rubenlier.github.io/#holdenator). There, you can bring back Holden Caulfield to the present and let him finish your sentence.
